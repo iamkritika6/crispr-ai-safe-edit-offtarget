@@ -1,4 +1,4 @@
-"""
+﻿"""
 STEP 9: PERFORMANCE + FINAL INTERPRETABILITY FIGURES
 =====================================================
 
@@ -154,7 +154,7 @@ for model_name, config in configs.items():
         test_probs = expit(test_logits)
     predictions[model_name] = test_probs
     
-    print(f"  ✓ Loaded: {model_name}, Mean pred: {test_probs.mean():.4f}")
+    print(f"  âœ“ Loaded: {model_name}, Mean pred: {test_probs.mean():.4f}")
 
 # Load test results
 test_results_file = 'results/test_evaluation/final_test_results_optionB.csv'
@@ -187,7 +187,7 @@ baseline = sum(y_test) / len(y_test)
 ax.axhline(baseline, color='gray', linestyle='--', linewidth=2,
           label=f'Random (AUPRC={baseline:.4f})', alpha=0.7)
 
-rahman_auprc = 0.7208
+rahman_auprc = 0.7312
 ax.axhline(rahman_auprc, color='red', linestyle=':', linewidth=2,
           label=f'Rahman 2023 (AUPRC={rahman_auprc:.4f})', alpha=0.7)
 
@@ -203,7 +203,7 @@ ax.set_ylim([0, 1])
 plt.tight_layout()
 plt.savefig('figures/performance/fig1_precision_recall_curves.png', dpi=400, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: fig1_precision_recall_curves.png")
+print("  âœ“ Saved: fig1_precision_recall_curves.png")
 
 # =============================================================================
 # FIGURE 2: GA EVOLUTION
@@ -287,7 +287,7 @@ plt.suptitle('Genetic Algorithm Evolution - Validation Performance Over Generati
 plt.tight_layout()
 plt.savefig('figures/performance/fig2_ga_evolution.png', dpi=400, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: fig2_ga_evolution.png")
+print("  âœ“ Saved: fig2_ga_evolution.png")
 
 # =============================================================================
 # FIGURE 3: CONFUSION MATRICES
@@ -332,7 +332,7 @@ plt.suptitle('Confusion Matrices - Classification Performance (Threshold=0.5)',
 plt.tight_layout()
 plt.savefig('figures/performance/fig3_confusion_matrices.png', dpi=400, bbox_inches='tight')
 plt.close()
-print("  ✓ Saved: fig3_confusion_matrices.png")
+print("  âœ“ Saved: fig3_confusion_matrices.png")
 
 print("\n" + "="*80)
 print("PART 2: FINAL INTERPRETABILITY FIGURES (3 FIGURES)")
@@ -407,7 +407,7 @@ labels = []
 for i, from_nuc in enumerate(nucleotides):
     for j, to_nuc in enumerate(nucleotides):
         if i != j:
-            labels.append(f'{from_nuc}→{to_nuc}')
+            labels.append(f'{from_nuc}â†’{to_nuc}')
 
 # Flatten matrix (exclude diagonal)
 impact_values = []
@@ -498,7 +498,7 @@ plt.suptitle('Mismatch Type Analysis: Which Nucleotide Substitutions Matter Most
 plt.savefig('figures/interpretability_final/fig4_mismatch_types.png', 
            dpi=400, bbox_inches='tight', facecolor='white')
 plt.close()
-print("  ✓ Saved: fig4_mismatch_types.png")
+print("  âœ“ Saved: fig4_mismatch_types.png")
 
 # Save data
 mismatch_df = pd.DataFrame({
@@ -507,7 +507,7 @@ mismatch_df = pd.DataFrame({
 })
 mismatch_df = mismatch_df.sort_values('Average_Impact', ascending=False)
 mismatch_df.to_csv('results/interpretability/mismatch_type_analysis.csv', index=False)
-print("  ✓ Saved: mismatch_type_analysis.csv")
+print("  âœ“ Saved: mismatch_type_analysis.csv")
 
 print(f"\nTop 5 damaging substitutions:")
 for i in range(5):
@@ -686,7 +686,7 @@ plt.suptitle('Layer-wise Neuron Importance Analysis',
 plt.savefig('figures/interpretability_final/fig5_layer_importance.png', 
            dpi=400, bbox_inches='tight', facecolor='white')
 plt.close()
-print("  ✓ Saved: fig5_layer_importance.png")
+print("  âœ“ Saved: fig5_layer_importance.png")
 
 # Save neuron importance data
 neuron_df = pd.DataFrame({
@@ -696,7 +696,7 @@ neuron_df = pd.DataFrame({
     'Mean_Activation_Neg': hidden_neg[:, top_neurons[:30]].mean(axis=0)
 })
 neuron_df.to_csv('results/interpretability/neuron_importance.csv', index=False)
-print("  ✓ Saved: neuron_importance.csv")
+print("  âœ“ Saved: neuron_importance.csv")
 
 print(f"\nTop 5 most important neurons:")
 for i in range(5):
@@ -829,7 +829,7 @@ plt.suptitle('Activation Pattern Analysis: How Neurons Respond to Different Clas
 plt.savefig('figures/interpretability_final/fig6_activation_patterns.png', 
            dpi=400, bbox_inches='tight', facecolor='white')
 plt.close()
-print("  ✓ Saved: fig6_activation_patterns.png")
+print("  âœ“ Saved: fig6_activation_patterns.png")
 
 # Save activation pattern data
 activation_df = pd.DataFrame({
@@ -842,7 +842,7 @@ activation_df = pd.DataFrame({
     'Selectivity_Score': activation_diff_score
 })
 activation_df.to_csv('results/interpretability/activation_patterns.csv', index=False)
-print("  ✓ Saved: activation_patterns.csv")
+print("  âœ“ Saved: activation_patterns.csv")
 
 print("\n" + "="*80)
 print("ALL 3 FINAL ANALYSES COMPLETE!")

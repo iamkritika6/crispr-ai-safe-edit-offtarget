@@ -1,4 +1,4 @@
-"""
+﻿"""
 Final Test Evaluation - Option B (Improved)
 Trains on 90% data (train+val combined) with internal monitoring for early stopping
 Incorporates fixes: lower LR, weighted loss, proper early stopping
@@ -151,7 +151,7 @@ def train_final_model(model, X_combined, y_combined, config, model_name):
             best_monitor_auprc = monitor_auprc
             patience_counter = 0
             best_model_state = model.state_dict().copy()
-            print(f"  Epoch {epoch+1:3d}: Loss={avg_loss:.4f}, Monitor AUPRC={monitor_auprc:.4f} ✓ (best)")
+            print(f"  Epoch {epoch+1:3d}: Loss={avg_loss:.4f}, Monitor AUPRC={monitor_auprc:.4f} âœ“ (best)")
         else:
             patience_counter += 1
             if epoch % 5 == 0:
@@ -344,7 +344,7 @@ for bar, value in zip(bars, auprc_values):
 
 ax = axes[2]
 benchmarks = {
-    'Rahman\nLSTM\n(2024)': 0.7208,
+    'Rahman\nLSTM\n(2024)': 0.7312,
     'GRU\n(Ours)': results['GRU-4ch']['auprc'],
     'BiLSTM\n(Ours)': results['BiLSTM-4ch']['auprc'],
     'CNN-BiLSTM\n(Ours)': results['CNN-BiLSTM-4ch']['auprc']
@@ -358,11 +358,11 @@ ax.set_ylabel('Test AUPRC', fontsize=13, fontweight='bold')
 ax.set_title('Comparison with State-of-the-Art', fontsize=14, fontweight='bold')
 ax.set_ylim([0, 1])
 ax.grid(axis='y', alpha=0.3)
-ax.axhline(0.7208, color='red', linestyle='--', linewidth=2, alpha=0.5, label='Rahman threshold')
+ax.axhline(0.7312, color='red', linestyle='--', linewidth=2, alpha=0.5, label='Rahman threshold')
 
 for bar, (name, value) in zip(bars, benchmarks.items()):
     height = bar.get_height()
-    color = 'green' if value > 0.7208 else 'red'
+    color = 'green' if value > 0.7312 else 'red'
     ax.text(bar.get_x() + bar.get_width()/2., height,
            f'{value:.4f}', ha='center', va='bottom', fontsize=11, fontweight='bold', color=color)
 
@@ -384,7 +384,7 @@ print("Comparison with Rahman et al. (2024):")
 print(f"{'Model':<25s} {'Test AUPRC':<12s} {'Status':<15s} {'Difference'}")
 print("-"*80)
 
-rahman_auprc = 0.7208
+rahman_auprc = 0.7312
 print(f"{'Rahman LSTM':<25s} {rahman_auprc:<12.4f} {'Baseline':<15s} {'-'}")
 
 for model_name in results.keys():
@@ -393,7 +393,7 @@ for model_name in results.keys():
     diff_pct = (diff / rahman_auprc) * 100
     
     if auprc > rahman_auprc:
-        status = "✓ BEATS"
+        status = "âœ“ BEATS"
         status_str = f"{status} (+{diff_pct:.1f}%)"
     else:
         status = "Below"
@@ -406,8 +406,8 @@ print("-"*80)
 best_model = max(results.keys(), key=lambda m: results[m]['auprc'])
 best_auprc = results[best_model]['auprc']
 
-if best_auprc > 0.7208:
-    print(f"\n✓ SUCCESS: {best_model} beats state-of-the-art!")
+if best_auprc > 0.7312:
+    print(f"\nâœ“ SUCCESS: {best_model} beats state-of-the-art!")
     print(f"  Your result: {best_auprc:.4f}")
     print(f"  Rahman 2024: {rahman_auprc:.4f}")
     print(f"  Improvement: {((best_auprc - rahman_auprc) / rahman_auprc * 100):.1f}%")

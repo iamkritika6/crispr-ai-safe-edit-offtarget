@@ -63,10 +63,20 @@ once on the held-out test set.
 | BiLSTM-4ch | 0.7097 |
 | CNN-BiLSTM-4ch | 0.7497 |
 
-CNN-BiLSTM-4ch's 0.7497 AUPRC (74.97%) is +2.89 percentage points (+0.0289)
-above CRISPR-DIPOFF at 0.7208 (Toufikuzzaman et al., 2024), the highest
-published AUPRC on this dataset. That model was not re-run here; the figure is
-the one reported in that paper.
+CNN-BiLSTM-4ch's 0.7497 AUPRC (74.97%) is +1.85 percentage points (+0.0185)
+above CRISPR-DIPOFF at 0.7312 (LSTM variant, Toufikuzzaman et al., 2024), the
+highest published AUPRC on this dataset. That model was not re-run here; the
+figure is the one reported in that paper, as recorded in the dissertation's
+comparison table.
+
+An earlier version of this README compared against 0.7208. The dissertation's
+own comparison table reports 0.7312 for the same paper, so the higher (more
+conservative) figure is used here. The figures were produced before this
+correction and cannot be regenerated from this repository, because the trained
+model weights are not included. Two figures that showed superseded numbers
+(`06_fig_auprc_comparison.png` and `07_fig_multimetric_comparison.png`) have
+been removed. The third panel of `05_final_test_evaluation_optionB.png` still
+plots the older 0.7208 baseline; its other two panels are unaffected.
 
 ### Other result files
 

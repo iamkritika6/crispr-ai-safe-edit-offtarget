@@ -1,4 +1,4 @@
-"""
+﻿"""
 step4c_TRUE_genetic_algorithm_4MODELS.py
 
 TRUE Genetic Algorithm with Crossover and Mutation (Rahman-style)
@@ -534,9 +534,9 @@ if __name__ == "__main__":
         print("\nComparison with benchmarks:")
         gru_best = all_results_summary[0]['Best_AUPRC']
         print(f"  GRU-4ch (yours):       {gru_best:.4f}")
-        print(f"  Rahman LSTM (2024):    0.7208")
+        print(f"  Rahman LSTM (2024):    0.7312")
         print(f"  CnnCrispr (2020):      0.679")
-        print(f"  Improvement over Rahman: {((gru_best - 0.7208)/0.7208 * 100):.1f}%")
+        print(f"  Improvement over Rahman: {((gru_best - 0.7312)/0.7312 * 100):.1f}%")
         
         if len(all_results_summary) >= 4:
             cnn_4ch = all_results_summary[2]['Best_AUPRC']
